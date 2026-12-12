@@ -14,7 +14,7 @@ Con Node 22 o posterior `npm ci`, `npm run dev` y abrir http://127.0.0.1:18776/.
 
 ## Mutación y reversión
 
-Al marcar una fila en la demo, `onMutate` cancela la lectura exacta, guarda la copia anterior y cambia el estado en pantalla. Se impiden cambios simultáneos desde este visor mientras espera respuesta. Con Simular rechazo, la API devuelve HTTP 409 y `onError` restaura la copia. Al completar, `onSuccess` invalida solo la clave visible de la demo y marca sus otras variantes como obsoletas sin refrescarlas. El historial sigue en solo lectura y su caché no se invalida. Las DevTools permiten ver la mutación exitosa y la lista en fetching.
+Al marcar una fila en la demo, `onMutate` cancela la lectura exacta, guarda la copia anterior y cambia el estado en pantalla. Se impiden cambios simultáneos desde este visor mientras espera respuesta. Con Simular rechazo, la API devuelve HTTP 409 y `onError` restaura la copia. Al completar, `onSuccess` invalida la clave visible de la demo y `onSettled` marca sus otras variantes como obsoletas sin refrescarlas si la escritura se confirmó. El historial sigue en solo lectura y su caché no se invalida. Las DevTools permiten ver la mutación exitosa y la lista en fetching.
 
 ## Estructura
 

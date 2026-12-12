@@ -67,6 +67,9 @@ export function useReview() {
     onSuccess: (_response, _patch, context) => {
       if (!context) return;
       void client.invalidateQueries({ queryKey: context.key, exact: true });
+    },
+    onSettled: (_response, error, _patch, context) => {
+      if (error || !context) return;
       // Otras vistas de la demo se marcarán obsoletas; el historial queda aislado.
       void client.invalidateQueries({
         queryKey: ['evidencias', 'demo'],
